@@ -23,7 +23,7 @@ jobs:
           javac -d build Hola.java
         
       - name: crear JAR ejecutable
-        run: jar --create --file hola.jar --main-class Main -C build .
+        run: jar --create --file hola.jar --main-class main -C build .
         
       - name: ejecutar JAR
         run: java -jar hola.jar
