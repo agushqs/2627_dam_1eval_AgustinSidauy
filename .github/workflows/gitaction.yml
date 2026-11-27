@@ -23,7 +23,13 @@ jobs:
           javac -d build Hola.java
         
       - name: crear JAR ejecutable
-        run: jar --create --file hola.jar --main-class main -C build .
+        run: jar --create --file Hola.jar --main-class Hola -C build .
         
       - name: ejecutar JAR
-        run: java -jar hola.jar
+        run: java -jar Hola.jar
+        
+      - name: subir artefacto a github
+        uses: actions/upload-artifact@v5
+        with:
+          name: artefacto-hola
+          path: Hola.jar
