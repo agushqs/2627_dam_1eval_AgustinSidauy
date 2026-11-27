@@ -13,6 +13,9 @@ jobs:
        
       - name: configurar java
         uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
         
       - name: compilar y guardar java
         run: |
