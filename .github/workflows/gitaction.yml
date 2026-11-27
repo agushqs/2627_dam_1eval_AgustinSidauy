@@ -1,0 +1,26 @@
+name: compilar java
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  compilar-hola-java:
+    runs-on: ubuntu-latest
+    steps:
+      - name: subir datos
+        uses: actions/checkout@v5
+       
+      - name: configurar java
+        uses: actions/setup-java@v5
+        
+      - name: compilar y guardar java
+        run: |
+          mkdir -p build
+          javac -d build Hola.java
+        
+      - name: crear JAR ejecutable
+        run: jar --create --file hola.jar -C build .
+        
+      - name: ejecutar JAR
+        run: java -jar hola.jar
